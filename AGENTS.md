@@ -14,7 +14,7 @@ During any implementation work — pi, Cursor, Codex, Claude Code, OpenCode, or 
 - **What:** blockers (cannot proceed), issues (bugs/gaps), findings (surprising behaviour), learnings (conventions, API quirks, test tricks).
 - **How:** one dated entry per item; append under `## Entries` (newest at bottom). See the file header for the entry template.
 - **Scope:** repo work only — no secrets, tokens, or personal data.
-- **Unrelated bugs:** write the note, and also open an issue with `gh issue create --label agent-found --title "<title>" --body "<body>"` (if the label is missing, create it first with `gh label create agent-found`). Do not fix the bug in the current change.
+- **Unrelated bugs:** write the note, and also open an issue with `gh issue create --label agent-found --title "<title>" --body-file - <<'EOF'`, then the body, then a line with only `EOF` (the quoted `'EOF'` stops the shell from running backticks or `$(...)` in the body; do not put backticks or `$` in the title; if the label is missing, create it first with `gh label create agent-found`). Do not fix the bug in the current change.
 
 This file is the handoff trail between agents and humans. If you resolve an item later, add a follow-up line under the same entry rather than deleting it.
 
