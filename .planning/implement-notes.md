@@ -257,4 +257,5 @@ _(append below — newest at bottom)_
 
 - **Context:** owner approved merging #129 and releasing 1.9.0 (minor, per the #129 changeset).
 - **Type:** blocker
-- **Detail:** pre-release checks pass on main at `aaa98f5` (165 tests, typecheck, lint, format, exact `check:catalog` match, green CI); live E2E passed 15/15 on the #129 branch. `npm whoami` returns ENEEDAUTH in this orb, so `npm run pub` waits for the owner's `npm login`. `prek` is not installed here. #130 (#127 test fix) is test-only and not part of 1.9.0.
+- **Detail:** pre-release checks pass on main at `aaa98f5` (165 tests, typecheck, lint, format, exact `check:catalog` match, green CI); live E2E passed 15/15 on the #129 branch. `npm whoami` returns ENEEDAUTH in this orb, so `npm run pub` waited for the owner's `npm login`. `prek` is not installed here. #130 (#127 test fix) is test-only and not part of 1.9.0.
+- **Resolved:** the owner ran `npm login`. `npm publish` then needed a one-time browser approval (EOTP); the owner approved it from the shared Terminal. npm serves 1.9.0 as `latest`.
