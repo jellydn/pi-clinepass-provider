@@ -252,3 +252,9 @@ _(append below — newest at bottom)_
 - **Verification:** 165 unit tests (without the env key), typecheck, lint, format pass. `npm run test:e2e` passes 16/16 with pi 1.5.0, including image counts on all eight image-capable models.
 - **Follow-up:** the owner chose to retire `deepseek-v4.1-flash` too, with `deepseek-v4.1-flash-1214` as the replacement. The catalog now holds nine IDs and `check:catalog` matches the feed exactly.
 - **Follow-up (#127):** `auth.test.ts` now stubs `CLINE_API_KEY` to undefined before each test and restores env after. With a real key set, all 165 tests pass; without the stub, the same run fails 14.
+
+### 2026-12-28 — 1.9.0 release
+
+- **Context:** owner approved merging #129 and releasing 1.9.0 (minor, per the #129 changeset).
+- **Type:** blocker
+- **Detail:** pre-release checks pass on main at `aaa98f5` (165 tests, typecheck, lint, format, exact `check:catalog` match, green CI); live E2E passed 15/15 on the #129 branch. `npm whoami` returns ENEEDAUTH in this orb, so `npm run pub` waits for the owner's `npm login`. `prek` is not installed here. #130 (#127 test fix) is test-only and not part of 1.9.0.
