@@ -1,9 +1,18 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { resolveApiKey } from "../../src/auth.js";
 
 // ─── resolveApiKey ──────────────────────────────────────────────────────────
 
 describe("resolveApiKey", () => {
+  // Tests without an `env` option fall back to process.env; hide a real key
+  // from the developer's shell so it cannot win over the fixtures (#127).
+  beforeEach(() => {
+    vi.stubEnv("CLINE_API_KEY", undefined);
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("returns provided key first", () => {
     expect(resolveApiKey("cline_provided")).toBe("cline_provided");
   });
