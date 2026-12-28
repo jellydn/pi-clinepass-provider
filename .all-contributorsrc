@@ -84,6 +84,16 @@
         "code",
         "doc"
       ]
+    },
+    {
+      "login": "mattgmak",
+      "name": "Matthew Mak",
+      "avatar_url": "https://avatars.githubusercontent.com/u/98742514?v=4",
+      "profile": "https://github.com/mattgmak",
+      "contributions": [
+        "code",
+        "doc"
+      ]
     }
   ],
   "commitType": "docs",
