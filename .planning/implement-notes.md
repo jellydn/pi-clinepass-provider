@@ -232,3 +232,11 @@ _(append below — newest at bottom)_
 - **Detail:** the static catalog held only `cline-pass/deepseek-v4.1-flash` and `cline-pass/deepseek-v4.1-flash-1017`. The live `/api/v1/ai/cline/recommended-models` `clinePass` bucket lists `cline-pass/deepseek-v4.1-flash-1214` with no pricing metadata. Registration is explicit, so remote entries cannot add the ID. The 1214 entry mirrors 1017 limits, thinking map, and upstream peak rates.
 - **Follow-up:** verify live route and image handling with `CLINE_API_KEY` before release. Re-check `npm run check:catalog`; `-1017` may stay listed upstream.
 - **Live check (2026-12-28):** `pi --no-extensions -e . --model clinepass/cline-pass/deepseek-v4.1-flash-1214 --no-tools -p ...` exits 0. Streaming response `model` is `vmc/cw-deepseek-v41-flash-1214`, so the ID routes live. The unsuffixed ID returns `vmc/cw-deepseek-v41-flash-fallbacks`, not `1214`. `npm run test:e2e` exits 1: smoke list lacks `1214`, two existing IDs return 404, one returns 403, and the auth probe returns HTTP 500. Image check for `1214` remains unrun.
+
+### 2026-12-28 — 1.8.0 release preparation
+
+- **Context:** releasing #124 (DeepSeek V4.1 Flash 1214) as a minor version, per the minor changeset
+- **Type:** blocker
+- **Detail:** `npm run check:catalog` reports seven curated IDs that the live `clinePass` feed no longer lists (muse-spark-1.3-contributor, deepseek-v4.1-flash, mimo-v2.6-flash, mimo-v2.6-pro, minimax-m3, qwen3.7-max, qwen3.7-plus) and no unexpected IDs. They are kept; a feed omission is not proof of retirement. No `CLINE_API_KEY` was available, so live E2E was not run by the maintainer. `npm whoami` returns 401 on the release machine, so tagging and publishing wait for `npm login`.
+- **Follow-up:** decide on the seven feed omissions in a separate reviewed change.
+- **Resolved:** the owner ran `npm login`, waived live E2E for 1.8.0, and approved keeping the seven feed-omitted IDs.

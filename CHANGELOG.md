@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12-28
+
+### Added
+
+- **DeepSeek V4.1 Flash 1214** — adds `cline-pass/deepseek-v4.1-flash-1214`, which Cline's pass lineup feed now lists. It uses the same 1M context, 384K output, text + image input, off/high thinking map, and peak reference rates ($0.30 input / $1.20 output / $0.006 cached read per million tokens) as build 1017 ([#124](https://github.com/jellydn/pi-clinepass-provider/pull/124)).
+
+### Release verification and limits
+
+- Unit tests, typecheck, lint, formatting, and pre-commit hooks pass. CI covers lockfile pi on Node 22/24 and minimum pi 0.80.2 on Node 22. Pi 1.11.0 lists all 16 curated models with a registration-only placeholder key.
+- The contributor's live text request to `cline-pass/deepseek-v4.1-flash-1214` succeeded and routed to the 1214 build. Its image route is not verified, and the image smoke loop does not cover it.
+- `npm run check:catalog` reports seven curated IDs that the feed no longer lists: Muse Spark 1.3 Contributor, DeepSeek V4.1 Flash, MiMo V2.6 Flash and Pro, MiniMax M3, Qwen3.7 Max, and Qwen3.7 Plus. A feed omission does not prove retirement, so this release keeps them. Any retirement needs a separate reviewed change.
+- **Owner-approved waiver:** live authenticated E2E tests were explicitly waived for this release, and the owner approved keeping the seven IDs above.
+
 ## [1.7.0] — 2026-11-02
 
 ### Added
@@ -153,7 +166,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - E2E smoke tests (manual trigger with `CLINE_API_KEY`)
 - CI matrix: Node 22 + Node 24, with minimum pi version pinning
 
-[Unreleased]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.6.0...v1.7.0
 [1.0.2]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.0.0...v1.0.1
