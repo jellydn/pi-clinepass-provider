@@ -14,6 +14,7 @@ describe("modelIds", () => {
     expect(ids).toContain("cline-pass/muse-spark-1.3-contributor");
     expect(ids).toContain("cline-pass/deepseek-v4.1-flash");
     expect(ids).toContain("cline-pass/deepseek-v4.1-flash-1017");
+    expect(ids).toContain("cline-pass/deepseek-v4.1-flash-1214");
     expect(ids).toContain("cline-pass/mimo-v2.6-flash");
     expect(ids).toContain("cline-pass/mimo-v2.6-pro");
     expect(ids).toContain("cline-pass/minimax-m3.1-flash");
@@ -65,10 +66,11 @@ describe("MODELS", () => {
     }
   });
 
-  it("enables image input for the twelve multimodal models", () => {
+  it("enables image input for the thirteen multimodal models", () => {
     // Per OpenRouter architecture.input_modalities and live gateway probes
     // (2026-11-02): all five new models accept image_url content. The
-    // remaining models are text-only.
+    // DeepSeek V4.1 Flash 1214 snapshot copies 1017's modalities and is not
+    // probed. The remaining models are text-only.
     const imageModels = [
       "cline-pass/kimi-k3",
       "cline-pass/kimi-k3.1-pro",
@@ -82,6 +84,7 @@ describe("MODELS", () => {
       "cline-pass/qwen3.7-plus",
       "cline-pass/deepseek-v4.1-flash",
       "cline-pass/deepseek-v4.1-flash-1017",
+      "cline-pass/deepseek-v4.1-flash-1214",
     ];
     for (const id of imageModels) {
       expect(MODELS.find((m) => m.id === id)!.input).toEqual(["text", "image"]);
@@ -242,6 +245,7 @@ describe("MODELS", () => {
       "cline-pass/deepseek-v4-pro",
       "cline-pass/deepseek-v4.1-flash",
       "cline-pass/deepseek-v4.1-flash-1017",
+      "cline-pass/deepseek-v4.1-flash-1214",
     ]) {
       const model = MODELS.find((m) => m.id === id)!;
       const map = model.thinkingLevelMap;
