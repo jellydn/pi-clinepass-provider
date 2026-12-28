@@ -249,6 +249,25 @@ const MODELS_BASE: readonly ModelConfigBase[] = [
     },
   },
   {
+    id: "cline-pass/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214 (ClinePass)",
+    reasoning: true,
+    input: ["text", "image"],
+    // Pinned snapshot of DeepSeek V4.1 Flash (build 1214). Same upstream model
+    // and peak rates as build 1017; off-peak (16:30-00:30 UTC) is half.
+    cost: { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0 },
+    contextWindow: 1_000_000,
+    maxTokens: 384_000,
+    thinkingLevelMap: {
+      off: "none",
+      minimal: null,
+      low: null,
+      medium: null,
+      high: "high",
+      xhigh: "high",
+    },
+  },
+  {
     id: "cline-pass/mimo-v2.6-flash",
     name: "MiMo V2.6 Flash (ClinePass)",
     reasoning: true,
