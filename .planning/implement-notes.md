@@ -251,3 +251,9 @@ _(append below — newest at bottom)_
 - **Issue:** `tests/unit/auth.test.ts` reads the real `CLINE_API_KEY`; 14 tests fail when the key is set. Run `env -u CLINE_API_KEY npm test`. `site/index.html` is stale (MiMo V2.5, 12 models, text-only). Both left for separate changes: #127 (auth tests) and #128 (site).
 - **Verification:** 165 unit tests (without the env key), typecheck, lint, format pass. `npm run test:e2e` passes 16/16 with pi 1.5.0, including image counts on all eight image-capable models.
 - **Follow-up:** the owner chose to retire `deepseek-v4.1-flash` too, with `deepseek-v4.1-flash-1214` as the replacement. The catalog now holds nine IDs and `check:catalog` matches the feed exactly.
+
+### 2026-12-28 — 1.9.0 release
+
+- **Context:** owner approved merging #129 and releasing 1.9.0 (minor, per the #129 changeset).
+- **Type:** blocker
+- **Detail:** pre-release checks pass on main at `aaa98f5` (165 tests, typecheck, lint, format, exact `check:catalog` match, green CI); live E2E passed 15/15 on the #129 branch. `npm whoami` returns ENEEDAUTH in this orb, so `npm run pub` waits for the owner's `npm login`. `prek` is not installed here. #130 (#127 test fix) is test-only and not part of 1.9.0.

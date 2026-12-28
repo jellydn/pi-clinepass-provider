@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] — 2026-12-28
+
+### Removed
+
+- **Seven IDs that Cline dropped from ClinePass** — Cline v4.1.27 / SDK 0.2.1 (2026-11-21) and SDK 0.2.3 drop them, and the pass lineup feed no longer lists them. There are no aliases; update saved model selections and scripts ([#129](https://github.com/jellydn/pi-clinepass-provider/pull/129), [#126](https://github.com/jellydn/pi-clinepass-provider/issues/126)):
+  - `cline-pass/deepseek-v4.1-flash` → `cline-pass/deepseek-v4.1-flash-1214`. The old ID still answered through a fallback route.
+  - `cline-pass/minimax-m3` (HTTP 404) → `cline-pass/minimax-m3.1-flash`.
+  - `cline-pass/qwen3.7-max` and `cline-pass/qwen3.7-plus` (the provider rejects the model) → `cline-pass/qwen3.8-max`.
+  - `cline-pass/mimo-v2.6-flash`, `cline-pass/mimo-v2.6-pro` (HTTP 404), and `cline-pass/muse-spark-1.3-contributor` (upstream "not a valid model ID") have no direct successor.
+
+### Tests
+
+- The E2E auth probe now streams, because the gateway returns HTTP 500 for non-streaming requests even with a valid key. The image smoke loop covers all seven image-capable models.
+
+### Release verification and limits
+
+- Unit tests, typecheck, lint, and formatting pass. CI covers lockfile pi on Node 22/24 and minimum pi 0.80.2 on Node 22.
+- `npm run check:catalog` reports no missing and no unexpected IDs; the nine curated models match the feed.
+- Live `npm run test:e2e` with pi 1.5.0 passes 15/15, including correct image answers from all seven image-capable models.
+- Cline's docs say ClinePass works until January 15, 2027, because Cline is joining Replit.
+
 ## [1.8.0] — 2026-12-28
 
 ### Added
@@ -166,7 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - E2E smoke tests (manual trigger with `CLINE_API_KEY`)
 - CI matrix: Node 22 + Node 24, with minimum pi version pinning
 
-[Unreleased]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.6.0...v1.7.0
 [1.0.2]: https://github.com/jellydn/pi-clinepass-provider/compare/v1.0.1...v1.0.2
