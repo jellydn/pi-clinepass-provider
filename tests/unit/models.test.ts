@@ -69,7 +69,8 @@ describe("MODELS", () => {
   it("enables image input for the thirteen multimodal models", () => {
     // Per OpenRouter architecture.input_modalities and live gateway probes
     // (2026-11-02): all five new models accept image_url content. The
-    // remaining models are text-only.
+    // DeepSeek V4.1 Flash 1214 snapshot copies 1017's modalities and is not
+    // probed. The remaining models are text-only.
     const imageModels = [
       "cline-pass/kimi-k3",
       "cline-pass/kimi-k3.1-pro",
