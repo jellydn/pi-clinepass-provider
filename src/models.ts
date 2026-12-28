@@ -164,31 +164,6 @@ const MODELS_BASE: readonly ModelConfigBase[] = [
     },
   },
   {
-    id: "cline-pass/muse-spark-1.3-contributor",
-    name: "Muse Spark 1.3 Contributor (ClinePass)",
-    reasoning: true,
-    input: ["text", "image"],
-    // https://dev.meta.ai/docs/pricing-rate-limits (Contributor tier).
-    // This tier permits Meta to train on prompts/completions.
-    cost: { input: 0.1, output: 0.2, cacheRead: 0.002, cacheWrite: 0 },
-    contextWindow: 1_048_576,
-    // Max output from https://openrouter.ai/api/v1/models (Contributor ID).
-    maxTokens: 943_718,
-    // Muse Spark always reasons: reasoning_effort="none" returns HTTP 400,
-    // so "off" is unsupported. Meta's effort enum is minimal/low/medium/
-    // high/xhigh — pi's levels map 1:1. "max" exists upstream but is
-    // standard-tier only, not available on Contributor models, so pi's
-    // "xhigh" maps to "xhigh" rather than "max".
-    thinkingLevelMap: {
-      off: null,
-      minimal: "minimal",
-      low: "low",
-      medium: "medium",
-      high: "high",
-      xhigh: "xhigh",
-    },
-  },
-  {
     id: "cline-pass/deepseek-v4-pro",
     name: "DeepSeek V4 Pro (ClinePass)",
     reasoning: true,
@@ -198,28 +173,6 @@ const MODELS_BASE: readonly ModelConfigBase[] = [
     cost: { input: 1.32, output: 3.96, cacheRead: 0.044, cacheWrite: 0 },
     contextWindow: 1_000_000,
     maxTokens: 384_000,
-    thinkingLevelMap: {
-      off: "none",
-      minimal: null,
-      low: null,
-      medium: null,
-      high: "high",
-      xhigh: "high",
-    },
-  },
-  {
-    id: "cline-pass/deepseek-v4.1-flash",
-    name: "DeepSeek V4.1 Flash (ClinePass)",
-    reasoning: true,
-    input: ["text", "image"],
-    // Upstream peak rates: https://api-docs.deepseek.com/quick_start/pricing
-    // ClinePass's reference table now confirms these rates; off-peak is half.
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0 },
-    contextWindow: 1_000_000,
-    maxTokens: 384_000,
-    // Same hybrid reasoning behaviour as the other DeepSeek entries:
-    // thinking can be disabled via effort "none", and pi's xhigh clamps
-    // to the only supported tier, "high".
     thinkingLevelMap: {
       off: "none",
       minimal: null,
@@ -268,100 +221,12 @@ const MODELS_BASE: readonly ModelConfigBase[] = [
     },
   },
   {
-    id: "cline-pass/mimo-v2.6-flash",
-    name: "MiMo V2.6 Flash (ClinePass)",
-    reasoning: true,
-    input: ["text", "image"],
-    // ClinePass pricing table: $0.14 in / $0.28 out / $0.0028 cached read.
-    cost: { input: 0.14, output: 0.28, cacheRead: 0.0028, cacheWrite: 0 },
-    contextWindow: 1_048_576,
-    maxTokens: 131_072,
-    thinkingLevelMap: {
-      off: "none",
-      minimal: null,
-      low: "low",
-      medium: "medium",
-      high: "high",
-      xhigh: null,
-    },
-  },
-  {
-    id: "cline-pass/mimo-v2.6-pro",
-    name: "MiMo V2.6 Pro (ClinePass)",
-    reasoning: true,
-    input: ["text", "image"],
-    // ClinePass pricing table: $0.435 in / $0.87 out / $0.0036 cached read.
-    cost: { input: 0.435, output: 0.87, cacheRead: 0.0036, cacheWrite: 0 },
-    contextWindow: 262_144,
-    maxTokens: 131_072,
-    thinkingLevelMap: {
-      off: "none",
-      minimal: null,
-      low: "low",
-      medium: "medium",
-      high: "high",
-      xhigh: null,
-    },
-  },
-  {
-    id: "cline-pass/minimax-m3",
-    name: "MiniMax M3 (ClinePass)",
-    reasoning: true,
-    input: ["text", "image"],
-    cost: { input: 0.3, output: 1.2, cacheRead: 0.06, cacheWrite: 0 },
-    contextWindow: 1_048_576,
-    maxTokens: 131_072,
-    thinkingLevelMap: {
-      off: "none",
-      minimal: null,
-      low: "low",
-      medium: "medium",
-      high: "high",
-      xhigh: null,
-    },
-  },
-  {
     id: "cline-pass/minimax-m3.1-flash",
     name: "MiniMax M3.1 Flash (ClinePass)",
     reasoning: true,
     input: ["text", "image"],
     // ClinePass pricing table: $0.15 in / $0.60 out / $0.015 cached read.
     cost: { input: 0.15, output: 0.6, cacheRead: 0.015, cacheWrite: 0 },
-    contextWindow: 1_048_576,
-    maxTokens: 131_072,
-    thinkingLevelMap: {
-      off: "none",
-      minimal: null,
-      low: "low",
-      medium: "medium",
-      high: "high",
-      xhigh: null,
-    },
-  },
-  {
-    id: "cline-pass/qwen3.7-max",
-    name: "Qwen3.7 Max (ClinePass)",
-    reasoning: true,
-    input: ["text"],
-    cost: { input: 2.5, output: 7.5, cacheRead: 0.5, cacheWrite: 3.125 },
-    contextWindow: 262_144,
-    maxTokens: 131_072,
-    thinkingLevelMap: {
-      off: "none",
-      minimal: null,
-      low: "low",
-      medium: "medium",
-      high: "high",
-      xhigh: null,
-    },
-  },
-  {
-    id: "cline-pass/qwen3.7-plus",
-    name: "Qwen3.7 Plus (ClinePass)",
-    reasoning: true,
-    input: ["text", "image"],
-    // Qwen3.7 Plus has tiered pricing; we use the ≤256K rate as the default.
-    cost: { input: 0.4, output: 1.6, cacheRead: 0.04, cacheWrite: 0.5 },
     contextWindow: 1_048_576,
     maxTokens: 131_072,
     thinkingLevelMap: {

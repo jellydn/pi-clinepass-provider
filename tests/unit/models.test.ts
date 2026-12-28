@@ -11,13 +11,10 @@ describe("modelIds", () => {
     expect(ids).toContain("cline-pass/glm-5.3-flash");
     expect(ids).toContain("cline-pass/kimi-k3");
     expect(ids).toContain("cline-pass/kimi-k3.1-pro");
-    expect(ids).toContain("cline-pass/muse-spark-1.3-contributor");
-    expect(ids).toContain("cline-pass/deepseek-v4.1-flash");
     expect(ids).toContain("cline-pass/deepseek-v4.1-flash-1017");
     expect(ids).toContain("cline-pass/deepseek-v4.1-flash-1214");
-    expect(ids).toContain("cline-pass/mimo-v2.6-flash");
-    expect(ids).toContain("cline-pass/mimo-v2.6-pro");
     expect(ids).toContain("cline-pass/minimax-m3.1-flash");
+    expect(ids).toContain("cline-pass/qwen3.8-max");
     // Models deprecated by Cline effective 2026-09-21 (issue #79).
     expect(ids).not.toContain("cline-pass/glm-5.2");
     expect(ids).not.toContain("cline-pass/kimi-k2.7-code");
@@ -26,6 +23,20 @@ describe("modelIds", () => {
     // MiMo V2.5 pair removed from ClinePass in the 2026-11 lineup refresh.
     expect(ids).not.toContain("cline-pass/mimo-v2.5");
     expect(ids).not.toContain("cline-pass/mimo-v2.5-pro");
+    // Dropped from ClinePass in Cline v4.1.27 / SDK 0.2.3 (issue #126). All
+    // but deepseek-v4.1-flash were dead routes (404 or upstream "invalid
+    // model") on 2026-12-28; deepseek-v4.1-flash is replaced by -1214.
+    for (const retired of [
+      "cline-pass/deepseek-v4.1-flash",
+      "cline-pass/muse-spark-1.3-contributor",
+      "cline-pass/mimo-v2.6-flash",
+      "cline-pass/mimo-v2.6-pro",
+      "cline-pass/minimax-m3",
+      "cline-pass/qwen3.7-max",
+      "cline-pass/qwen3.7-plus",
+    ]) {
+      expect(ids).not.toContain(retired);
+    }
   });
 
   it("all IDs start with cline-pass/", () => {
@@ -38,11 +49,6 @@ describe("modelIds", () => {
 describe("MODELS", () => {
   it("has at least one model", () => {
     expect(MODELS.length).toBeGreaterThan(0);
-  });
-
-  it("MiMo V2.6 Flash exposes a 1M context window", () => {
-    const model = MODELS.find((m) => m.id === "cline-pass/mimo-v2.6-flash")!;
-    expect(model.contextWindow).toBe(1_048_576);
   });
 
   it("all models have valid cost and context fields", () => {
@@ -66,23 +72,17 @@ describe("MODELS", () => {
     }
   });
 
-  it("enables image input for the thirteen multimodal models", () => {
+  it("enables image input for the seven multimodal models", () => {
     // Per OpenRouter architecture.input_modalities and live gateway probes
-    // (2026-11-02): all five new models accept image_url content. The
+    // (2026-11-02): the November additions accept image_url content. The
     // DeepSeek V4.1 Flash 1214 snapshot copies 1017's modalities and is not
     // probed. The remaining models are text-only.
     const imageModels = [
       "cline-pass/kimi-k3",
       "cline-pass/kimi-k3.1-pro",
       "cline-pass/glm-5.3-flash",
-      "cline-pass/mimo-v2.6-flash",
-      "cline-pass/mimo-v2.6-pro",
-      "cline-pass/minimax-m3",
       "cline-pass/minimax-m3.1-flash",
-      "cline-pass/muse-spark-1.3-contributor",
       "cline-pass/qwen3.8-max",
-      "cline-pass/qwen3.7-plus",
-      "cline-pass/deepseek-v4.1-flash",
       "cline-pass/deepseek-v4.1-flash-1017",
       "cline-pass/deepseek-v4.1-flash-1214",
     ];
@@ -91,12 +91,8 @@ describe("MODELS", () => {
     }
   });
 
-  it("keeps text-only input for the three non-multimodal models", () => {
-    const textModels = [
-      "cline-pass/glm-5.3",
-      "cline-pass/deepseek-v4-pro",
-      "cline-pass/qwen3.7-max",
-    ];
+  it("keeps text-only input for the two non-multimodal models", () => {
+    const textModels = ["cline-pass/glm-5.3", "cline-pass/deepseek-v4-pro"];
     for (const id of textModels) {
       expect(MODELS.find((m) => m.id === id)!.input).toEqual(["text"]);
     }
@@ -125,14 +121,7 @@ describe("MODELS", () => {
     // The Cline client exposes reasoning effort levels (including "off", which
     // maps to "none" for ClinePass). Models whose upstream provider has no
     // extra-high tier (e.g. z.ai "max") must map both minimal and xhigh to null.
-    const withoutXhigh = [
-      "cline-pass/mimo-v2.6-flash",
-      "cline-pass/mimo-v2.6-pro",
-      "cline-pass/minimax-m3",
-      "cline-pass/minimax-m3.1-flash",
-      "cline-pass/qwen3.7-max",
-      "cline-pass/qwen3.7-plus",
-    ];
+    const withoutXhigh = ["cline-pass/minimax-m3.1-flash"];
     for (const id of withoutXhigh) {
       const model = MODELS.find((m) => m.id === id)!;
       const map = model.thinkingLevelMap;
@@ -177,32 +166,6 @@ describe("MODELS", () => {
     expect(model.maxTokens).toBe(131_072);
   });
 
-  it("Muse Spark 1.3 Contributor maps pi levels 1:1 (thinking always on)", () => {
-    // Muse Spark always reasons: reasoning_effort="none" returns HTTP 400,
-    // so "off" is unsupported. Meta's effort enum is minimal/low/medium/
-    // high/xhigh and pi's levels map 1:1. The upstream "max" tier is
-    // standard-tier only (not available on Contributor models), so pi's
-    // "xhigh" maps to "xhigh" rather than "max".
-    const model = MODELS.find((m) => m.id === "cline-pass/muse-spark-1.3-contributor")!;
-    const map = model.thinkingLevelMap;
-    expect(map.off).toBeNull();
-    expect(map.minimal).toBe("minimal");
-    expect(map.low).toBe("low");
-    expect(map.medium).toBe("medium");
-    expect(map.high).toBe("high");
-    expect(map.xhigh).toBe("xhigh");
-    // Contributor-tier pricing per Meta Model API launch materials.
-    expect(model.cost).toEqual({
-      input: 0.1,
-      output: 0.2,
-      cacheRead: 0.002,
-      cacheWrite: 0,
-    });
-    expect(model.contextWindow).toBe(1_048_576);
-    expect(model.maxTokens).toBe(943_718);
-    expect(model.reasoning).toBe(true);
-  });
-
   it("Kimi K3 always reasons with max effort only", () => {
     const model = MODELS.find((m) => m.id === "cline-pass/kimi-k3")!;
     expect(model.thinkingLevelMap).toEqual({
@@ -243,7 +206,6 @@ describe("MODELS", () => {
   it("DeepSeek V4 models only support high (and xhigh clamped to high)", () => {
     for (const id of [
       "cline-pass/deepseek-v4-pro",
-      "cline-pass/deepseek-v4.1-flash",
       "cline-pass/deepseek-v4.1-flash-1017",
       "cline-pass/deepseek-v4.1-flash-1214",
     ]) {
@@ -313,8 +275,8 @@ describe("MODELS", () => {
     expect(model.reasoning).toBe(true);
   });
 
-  it("pins DeepSeek V4.1 Flash limits and upstream peak reference pricing", () => {
-    const model = MODELS.find((m) => m.id === "cline-pass/deepseek-v4.1-flash")!;
+  it("pins DeepSeek V4.1 Flash 1214 limits and upstream peak reference pricing", () => {
+    const model = MODELS.find((m) => m.id === "cline-pass/deepseek-v4.1-flash-1214")!;
     expect(model.contextWindow).toBe(1_000_000);
     expect(model.maxTokens).toBe(384_000);
     expect(model.cost).toEqual({ input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0 });
