@@ -251,3 +251,4 @@ _(append below — newest at bottom)_
 - **Issue:** `tests/unit/auth.test.ts` reads the real `CLINE_API_KEY`; 14 tests fail when the key is set. Run `env -u CLINE_API_KEY npm test`. `site/index.html` is stale (MiMo V2.5, 12 models, text-only). Both left for separate changes: #127 (auth tests) and #128 (site).
 - **Verification:** 165 unit tests (without the env key), typecheck, lint, format pass. `npm run test:e2e` passes 16/16 with pi 1.5.0, including image counts on all eight image-capable models.
 - **Follow-up:** the owner chose to retire `deepseek-v4.1-flash` too, with `deepseek-v4.1-flash-1214` as the replacement. The catalog now holds nine IDs and `check:catalog` matches the feed exactly.
+- **Follow-up (#127):** `auth.test.ts` now stubs `CLINE_API_KEY` to undefined before each test and restores env after. With a real key set, all 165 tests pass; without the stub, the same run fails 14.
