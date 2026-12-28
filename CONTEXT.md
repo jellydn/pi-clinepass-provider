@@ -11,7 +11,7 @@ This document defines the ubiquitous language for the `pi-clinepass-provider` pr
 A $9.99/month subscription service from Cline that provides access to curated coding models through an OpenAI-compatible API. ClinePass includes 2-5x the usage compared to standard API rates.
 
 - **Not** a model provider itself — it is a gateway to upstream model providers (GLM, Kimi, DeepSeek, etc.)
-- Models are identified by the `cline-pass/` prefix (e.g., `cline-pass/deepseek-v4.1-flash`)
+- Models are identified by the `cline-pass/` prefix (e.g., `cline-pass/deepseek-v4.1-flash-1214`)
 
 ### pi Extension
 
@@ -19,7 +19,7 @@ A TypeScript module loaded by the pi coding agent that registers a model provide
 
 ### Provider
 
-A model provider registered with pi. In this extension, the single provider is `"clinepass"`. Models under this provider are referenced as `clinepass/<model-slug>` (e.g., `clinepass/cline-pass/deepseek-v4.1-flash`).
+A model provider registered with pi. In this extension, the single provider is `"clinepass"`. Models under this provider are referenced as `clinepass/<model-slug>` (e.g., `clinepass/cline-pass/deepseek-v4.1-flash-1214`).
 
 ---
 
